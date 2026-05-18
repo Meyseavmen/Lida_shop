@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}USER_PROTOCOL // MONOLITH{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header reveal" style="margin-bottom: 5rem;">
+      <h1 style="font-size: 4rem;">PROTOCOL<span class="text-lime">_{{ user.username|upper }}</span></h1>
+      <p class="text-dim" style="font-family: var(--font-mono); letter-spacing: 0.2em;">USER STATUS: AUTHORIZED // ACCESS_LEVEL_04</p>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 2.5fr; gap: 4rem; align-items: start;">
+      <!-- Stats Sidebar -->
+      <div class="reveal-left">
+        <div class="card-glass" style="padding: 3rem; margin-bottom: 2rem;">
+          <h3 class="text-lime" style="font-size: 0.8rem; margin-bottom: 2.5rem;">[ SESSION_METRICS ]</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <div>
+              <p class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; margin-bottom: 0.5rem;">TOTAL_ACQUISITIONS</p>
+              <h3 style="font-size: 2rem;">{{ orders.count }}</h3>
+            </div>
+            <div>
+              <p class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; margin-bottom: 0.5rem;">SAVED_UNITS</p>
+              <h3 style="font-size: 2rem;">{{ wishlist_count }}</h3>
+            </div>
+            <div>
+              <p class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; margin-bottom: 0.5rem;">PROTOCOL_AGE</p>
+              <h3 style="font-size: 1.5rem;">{{ user.date_joined|timesince|upper }}</h3>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); margin: 3rem 0; padding-top: 2rem;">
+            <a href="{% url 'logout' %}" class="btn btn-outline btn-block" style="width: 100%; border-color: var(--error); color: var(--error);">TERMINATE_SESSION</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Activity -->
+      <div class="reveal-right">
+        <div class="card-glass" style="padding: 3rem; min-height: 600px;">
+          <h3 class="text-lime" style="font-size: 0.8rem; margin-bottom: 3rem;">[ RECENT_PROTOCOLS ]</h3>
+          
+          {% if orders %}
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              {% for order in orders %}
+                <div class="order-entry card-3d" style="display: flex; justify-content: space-between; align-items: center; padding: 2rem; border: 1px solid var(--border); border-radius: 8px; transition: var(--transition);">
+                  <div>
+                    <span class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem;">ID: #{{ order.id }}</span>
+                    <h4 style="font-size: 1.25rem; margin-top: 0.25rem;">{{ order.created_at|date:"Y.m.d" }}</h4>
+                  </div>
+                  
+                  <div style="text-align: right; display: flex; align-items: center; gap: 3rem;">
+                    <div>
+                      <span class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; display: block; margin-bottom: 0.25rem;">VALUATION</span>
+                      <span class="text-lime" style="font-family: var(--font-mono); font-weight: 700;">${{ order.total_price }}</span>
+                    </div>
+                    <div>
+                      <span class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; display: block; margin-bottom: 0.25rem;">STATUS</span>
+                      <span style="font-size: 0.7rem; font-family: var(--font-mono);">[{{ order.status|upper }}]</span>
+                    </div>
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-lime btn-sm">ACCESS</a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <div style="margin-top: 3rem; text-align: center;">
+              <a href="{% url 'order_list' %}" class="text-lime" style="font-family: var(--font-mono); font-size: 0.7rem; text-decoration: none;">[ VIEW_FULL_LOG ]</a>
+            </div>
+          {% else %}
+            <div style="text-align: center; padding: 8rem 0;">
+              <div class="text-lime" style="font-size: 3rem; margin-bottom: 2rem;">--</div>
+              <p class="text-dim">NO_ACQUISITION_LOGS_DETECTED</p>
+              <a href="{% url 'shop' %}" class="btn btn-lime btn-sm" style="margin-top: 2rem;">INITIATE_ACQUISITION</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.order-entry:hover {
+  border-color: var(--accent-lime);
+  background: rgba(163, 230, 53, 0.02);
+}
+</style>
+{% endblock %}

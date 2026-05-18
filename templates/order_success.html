@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Successful - MONOLITH{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="cta-card reveal" style="max-width: 800px; margin: 0 auto; padding: 4rem 2rem;">
+      <div style="font-size: 5rem; margin-bottom: 1.5rem;">✨</div>
+      <h2 class="text-gradient">Thank You for Your Order!</h2>
+      <p class="lead-text">Order #{{ order.id }} has been placed successfully.</p>
+      <p>We've sent a confirmation email to <strong>{{ order.email }}</strong>. Your luxury beauty products will be on their way soon!</p>
+      
+      <div style="background: white; border-radius: 16px; padding: 2rem; margin: 2rem 0; text-align: left; border: 1px solid rgba(168, 81, 110, 0.1);">
+        <h4 style="margin-bottom: 1.25rem; border-bottom: 1px solid var(--primary-50); padding-bottom: 0.75rem;">Order Details</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div>
+            <p style="margin-bottom: 0.25rem; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Shipping To</p>
+            <p style="font-weight: 600; margin-bottom: 0.25rem;">{{ order.full_name }}</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">{{ order.address }}, {{ order.city }} {{ order.zip_code }}</p>
+          </div>
+          <div>
+            <p style="margin-bottom: 0.25rem; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Order Summary</p>
+            <p style="font-weight: 600; margin-bottom: 0.25rem;">{{ order.items.count }} Item{{ order.items.count|pluralize }}</p>
+            <p style="font-size: 1.25rem; font-weight: 700; color: var(--primary);">Total: ${{ order.total_price }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="{% url 'order_list' %}" class="btn btn-gold btn-lg">View My Orders</a>
+        <a href="{% url 'shop' %}" class="btn btn-outline btn-lg">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

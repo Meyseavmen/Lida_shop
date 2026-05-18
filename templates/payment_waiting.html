@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Secure Payment | Check Lida Shop{% endblock %}
+
+{% block content %}
+<div style="background: #f8f9fb; min-height: 100vh; font-family: 'Inter', sans-serif; padding: 4rem 0; color: #1a1a1a;">
+    <div style="max-width: 850px; margin: 0 auto; padding: 0 2rem;">
+        
+        <!-- Premium Header -->
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <div style="display: inline-block; margin-bottom: 1.5rem;">
+                <img src="https://www.ababank.com/typo3conf/ext/aba/Resources/Public/Images/aba-logo.png" width="120" alt="ABA Bank">
+            </div>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem;">Checkout Protocol</h1>
+            <div style="width: 40px; height: 3px; background: #c59d5f; margin: 0.5rem auto 1rem;"></div>
+            <p style="color: #999; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 600;">Transaction ID: {{ order.transaction_id }}</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: stretch;">
+            
+            <!-- High-End QR Card -->
+            <div style="background: #ffffff; border-radius: 32px; padding: 3rem; box-shadow: 0 20px 60px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.03); text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 1rem; font-weight: 800; color: #333; letter-spacing: -0.02em;">SCAN KHQR FOR PAYMENT</h2>
+                </div>
+
+                <div style="display: inline-block; padding: 1.5rem; background: #fff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f2f2f2; margin: 0 auto;">
+                    <!-- Using dynamic QR from ABA API if available, else fallback -->
+                    {% if qr_data %}
+                        <img src="data:image/png;base64,{{ qr_data }}" 
+                             width="320" alt="ABA KHQR" style="display: block; border-radius: 12px; filter: contrast(1.05);">
+                    {% else %}
+                        <img src="/media/products/ABA.JPG" 
+                             width="320" alt="ABA KHQR" style="display: block; border-radius: 12px; filter: contrast(1.05);">
+                    {% endif %}
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 0.6rem; background: #f8f9fb; padding: 0.6rem 1.2rem; border-radius: 50px; display: inline-flex;">
+                        <span style="width: 8px; height: 8px; background: #27ae60; border-radius: 50%; animation: pulse 1.5s infinite;"></span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: #27ae60; text-transform: uppercase;">Real-time Scannable</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Detail & Verification Card -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="background: #ffffff; border-radius: 32px; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.03); flex-grow: 1;">
+                    <h3 style="font-size: 0.9rem; color: #888; margin-bottom: 2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;">Payment Summary</h3>
+                    
+                    <div style="margin-bottom: 2.5rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.2rem;">
+                            <span style="color: #bbb; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Total Valuation</span>
+                            <span style="color: #1a1a1a; font-weight: 900; font-size: 2.2rem; letter-spacing: -1px;">${{ order.total_price }}</span>
+                        </div>
+                    </div>
+
+                    <div style="background: #fdfaf5; border-radius: 20px; padding: 1.5rem; border: 1px solid #f7e6d1; margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div id="status-spinner" class="status-loader"></div>
+                            <div>
+                                <h4 id="status-title" style="margin: 0; font-size: 0.85rem; font-weight: 800; color: #c59d5f;">Awaiting Transfer...</h4>
+                                <p id="status-desc" style="margin: 0.2rem 0 0; font-size: 0.65rem; color: #a88d67;">Auto-detecting your payment now</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; gap: 1rem;">
+                            <div class="step-blob">1</div>
+                            <p style="font-size: 0.8rem; color: #666; line-height: 1.5;">Scan with <b>ABA Mobile</b> or Bakong.</p>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <div class="step-blob">2</div>
+                            <p style="font-size: 0.8rem; color: #666; line-height: 1.5;">Authorize <b>${{ order.total_price }}</b> to SEAVMIN MEY.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <a href="{% url 'order_list' %}" style="color: #bbb; text-decoration: none; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; transition: 0.3s;" onmouseover="this.style.color='#c59d5f'" onmouseout="this.style.color='#bbb'">← CANCEL TRANSACTION</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 5rem; display: flex; justify-content: center; align-items: center; gap: 2rem; opacity: 0.3;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" height="12">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" height="16">
+            <div style="width: 1px; height: 15px; background: #000;"></div>
+            <span style="font-size: 0.6rem; font-weight: 800; color: #000; letter-spacing: 1px;">SECURED BY ABA GATEWAY</span>
+        </div>
+    </div>
+</div>
+
+<style>
+.status-loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(197, 157, 95, 0.1);
+  border-top-color: #c59d5f;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+
+.step-blob {
+    min-width: 22px;
+    height: 22px;
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 900;
+}
+.success-card {
+    background: #27ae60 !important;
+    border-color: #2ecc71 !important;
+}
+.success-text {
+    color: #ffffff !important;
+}
+</style>
+
+<script>
+    const orderId = {{ order.id }};
+    const title = document.getElementById('status-title');
+    const desc = document.getElementById('status-desc');
+    const spinner = document.getElementById('status-spinner');
+
+    function check() {
+        fetch(`/payment/check/${orderId}/`)
+            .then(r => r.json())
+            .then(data => {
+                if (data.status === 'paid') {
+                    spinner.style.display = 'none';
+                    title.innerText = 'PAYMENT CONFIRMED';
+                    title.style.color = '#27ae60';
+                    desc.innerText = 'Transfer verified successfully.';
+                    setTimeout(() => {
+                        window.location.href = "{% url 'order_success' order.id %}";
+                    }, 2500);
+                } else {
+                    setTimeout(check, 5000);
+                }
+            })
+            .catch(() => setTimeout(check, 10000));
+    }
+    setTimeout(check, 5000);
+</script>
+{% endblock %}

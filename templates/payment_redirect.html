@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Redirecting to ABA PayWay // MONOLITH{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container centered">
+    <div class="card-glass reveal" style="max-width: 600px; margin: 0 auto; padding: 4rem; text-align: center;">
+      <div class="loader-ring mb-4" style="margin: 0 auto 2rem;"></div>
+      <h1 style="font-size: 2rem; margin-bottom: 1rem;">REDIRECTING_TO_PAYWAY</h1>
+      <p class="text-dim mb-4">Securing your transaction with ABA Bank. Please do not close this window.</p>
+      
+      <form id="aba-form" method="POST" action="{{ payway_url }}">
+        {% for key, value in payway_data.items %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
+        <button type="submit" class="btn btn-lime btn-lg" style="width: 100%;">MANUAL_REDIRECT</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.loader-ring {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--border);
+  border-top: 4px solid var(--accent-lime);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+
+<script>
+  // Auto-submit the form on load
+  window.onload = function() {
+    document.getElementById('aba-form').submit();
+  };
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Boutique Collections | Check Lida Shop{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 10rem;">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 6rem;" class="reveal">
+      <h1 style="color: var(--slate-navy); margin-bottom: 1.5rem;">Curated Collections</h1>
+      <div style="width: 80px; height: 2px; background: var(--rose-primary); margin: 0 auto 2.5rem;"></div>
+      <p style="text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 0.8rem; color: var(--text-light);">{{ products|length }} Signature Essentials Found</p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <form class="reveal" method="get" style="background: white; border-radius: var(--radius-md); padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 6rem; border: 1px solid var(--border-light);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; align-items: center;">
+        <div style="position: relative;">
+          <input type="text" name="q" placeholder="Search boutique..." value="{{ query }}" style="padding-left: 3rem;">
+          <svg style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-light);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        
+        <select name="category">
+          <option value="">All Categories</option>
+          {% for cat_code, cat_name in categories %}
+            <option value="{{ cat_code }}" {% if category == cat_code %}selected{% endif %}>{{ cat_name }}</option>
+          {% endfor %}
+        </select>
+
+        <button class="btn btn-primary" type="submit" style="padding: 1rem;">Update View</button>
+      </div>
+    </form>
+
+    <!-- Product Grid -->
+    <div class="grid">
+      {% for p in products %}
+        <div class="card reveal">
+          <a href="{% url 'product_detail' p.id %}">
+            <div class="card-image">
+              {% if user.is_authenticated %}
+                <a href="{% url 'toggle_wishlist' p.id %}" style="position: absolute; top: 1.5rem; right: 1.5rem; z-index: 10; background: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">
+                  {% if p in wishlist_products %}❤️{% else %}🤍{% endif %}
+                </a>
+              {% endif %}
+              
+              {% if p.image %}
+                <img src="{{ p.image.url }}" alt="{{ p.name }}">
+              {% else %}
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--rose-soft); color: var(--rose-primary); font-family: var(--font-luxury); font-size: 1.5rem; font-weight: 700;">Check Lida Shop</div>
+              {% endif %}
+            </div>
+            <div class="card-body">
+              <span class="card-category">{{ p.get_category_display }}</span>
+              <h3 class="card-title">{{ p.name }}</h3>
+              <div class="card-price">${{ p.price }}</div>
+            </div>
+          </a>
+        </div>
+      {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 10rem 0;" class="reveal">
+          <h2 style="color: var(--text-light); margin-bottom: 2rem;">No matches found</h2>
+          <p>Please try a different search term or category filter.</p>
+          <a href="{% url 'shop' %}" class="btn btn-outline" style="margin-top: 3rem;">Clear All Filters</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

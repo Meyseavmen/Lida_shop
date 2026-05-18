@@ -1,0 +1,46 @@
+[
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "name": "Velvet Rose Lipstick",
+      "price": "19.99",
+      "description": "Creamy, long-lasting lipstick with a soft matte finish.",
+      "image": "",
+      "category": "makeup"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "name": "Glow Serum",
+      "price": "29.50",
+      "description": "Vitamin C brightening serum for radiant skin.",
+      "image": "",
+      "category": "skincare"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "name": "Midnight Oud Perfume",
+      "price": "59.00",
+      "description": "Luxurious oriental fragrance with warm notes.",
+      "image": "",
+      "category": "perfume"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "name": "Silk Repair Shampoo",
+      "price": "15.99",
+      "description": "Nourishing shampoo for smooth, shiny hair.",
+      "image": "",
+      "category": "haircare"
+    }
+  }
+]

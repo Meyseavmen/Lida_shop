@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Check Lida Shop | Timeless Luxury Beauty{% endblock %}
+
+{% block content %}
+<!-- Immersive Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div style="background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?auto=format&fit=crop&w=1600&q=80'); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; z-index: 1;"></div>
+  
+  <div class="container hero-content">
+    <span class="hero-label reveal active">Established 2026</span>
+    <h1 class="reveal active">Timeless Beauty,<br><span style="font-style: italic; color: var(--rose-primary);">Redefined.</span></h1>
+    <p class="reveal active" style="max-width: 550px; margin-top: 2rem; color: rgba(255,255,255,0.8);">Discover our curated collection of luxury fragrances and skincare essentials designed to reveal your natural radiance.</p>
+    
+    <div class="hero-actions reveal active">
+      <a class="btn btn-primary" href="{% url 'shop' %}">Explore Collections</a>
+      <a class="btn btn-outline" href="{% url 'about' %}" style="border-color: white; color: white;">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Collection Section -->
+<section class="section">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: clamp(4rem, 8vh, 8rem);" class="reveal">
+      <h2 style="color: var(--slate-navy); margin-bottom: 1.5rem;">The Featured Collection</h2>
+      <div style="width: 60px; height: 2px; background: var(--rose-primary); margin: 0 auto 2rem;"></div>
+      <p>Hand-picked essentials for your daily ritual</p>
+    </div>
+
+    <div class="grid">
+      {% for p in featured %}
+        <div class="card reveal">
+          <a href="{% url 'product_detail' p.id %}">
+            <div class="card-image">
+              {% if p.image %}
+                <img src="{{ p.image.url }}" alt="{{ p.name }}">
+              {% else %}
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--rose-soft); color: var(--rose-primary); font-family: var(--font-luxury); font-size: 1.5rem; font-weight: 700;">Check Lida Shop</div>
+              {% endif %}
+            </div>
+            <div class="card-body">
+              <span class="card-category">{{ p.get_category_display }}</span>
+              <h3 class="card-title">{{ p.name }}</h3>
+              <div class="card-price">${{ p.price }}</div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 6rem;" class="reveal">
+      <a href="{% url 'shop' %}" style="font-weight: 800; font-size: 0.8rem; text-transform: uppercase; color: var(--slate-navy); border-bottom: 2px solid var(--rose-primary); padding-bottom: 0.5rem; letter-spacing: 2px;">View Entire Boutique</a>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy Section -->
+<section class="section" style="background: #FDFBFB;">
+  <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6rem; align-items: center;">
+    <div class="reveal">
+      <div style="position: relative;">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+        <div style="position: absolute; bottom: -30px; right: -30px; background: white; padding: 2.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-md); max-width: 250px;">
+          <p style="font-family: var(--font-luxury); font-size: 1.25rem; color: var(--slate-navy); line-height: 1.4; font-style: italic;">"Beauty is an art of the soul."</p>
+          <p style="margin-top: 1rem; color: var(--rose-primary); font-weight: 800; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;">&mdash; Check Lida Shop</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h2 style="margin-bottom: 2.5rem;">Elevating your beauty experience since 2026.</h2>
+      <p style="margin-bottom: 2rem;">At Check Lida Shop, we believe that true elegance lies in the details. Each fragrance, each serum, and each palette is meticulously curated to provide not just a product, but a transformation.</p>
+      <p style="margin-bottom: 3.5rem;">Our boutique approach ensures that every item meets our rigorous standards for quality, sustainability, and aesthetic excellence.</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+          <h4 style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--slate-navy); margin-bottom: 0.5rem;">Luxury Ingredients</h4>
+          <p style="font-size: 0.9rem;">Sourced from the finest global gardens.</p>
+        </div>
+        <div>
+          <h4 style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--slate-navy); margin-bottom: 0.5rem;">Curated Collections</h4>
+          <p style="font-size: 0.9rem;">Limited items for unique individuals.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

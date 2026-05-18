@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ACQUISITION_HISTORY // MONOLITH ARCHIVE{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header reveal" style="margin-bottom: 5rem;">
+      <h1 style="font-size: 4rem;">ORDER_HISTORY<span class="text-lime">.v04</span></h1>
+      <p class="text-dim" style="font-family: var(--font-mono); letter-spacing: 0.2em;">TRACK YOUR COMPLETED AND PENDING PROTOCOLS</p>
+    </div>
+
+    {% if orders %}
+      <div class="grid" style="grid-template-columns: 1fr; gap: 2rem;">
+        {% for order in orders %}
+          <div class="card-glass reveal" style="padding: 2.5rem; border-left: 2px solid {% if order.status == 'paid' or order.status == 'delivered' %}var(--accent-lime){% else %}var(--border){% endif %};">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+              <div>
+                <span class="text-lime" style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em;">[ PROTOCOL_ID: #{{ order.id }} ]</span>
+                <h3 style="font-size: 1.5rem; margin-top: 0.5rem; font-family: var(--font-heading);">{{ order.created_at|date:"Y.m.d // H:i" }}</h3>
+              </div>
+              
+              <div style="text-align: right; display: flex; align-items: center; gap: 3rem;">
+                <div style="text-align: left;">
+                  <span class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; display: block; margin-bottom: 0.5rem;">STATUS</span>
+                  <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: {% if order.status == 'paid' or order.status == 'delivered' %}var(--accent-lime){% else %}white{% endif %};">
+                    [{{ order.get_status_display|upper }}]
+                  </span>
+                </div>
+                
+                <div style="text-align: left;">
+                  <span class="text-dim" style="font-family: var(--font-mono); font-size: 0.6rem; display: block; margin-bottom: 0.5rem;">VALUATION</span>
+                  <div style="font-size: 1.25rem; font-weight: 700; color: var(--primary);">${{ order.total_price }}</div>
+                </div>
+
+                <a href="{% url 'order_detail' order.id %}" class="btn btn-outline btn-sm">VIEW_DETAILS</a>
+              </div>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+              {% for item in order.items.all|slice:":6" %}
+                <div style="width: 50px; height: 50px; background: #000; border: 1px solid var(--border); border-radius: 4px; overflow: hidden;" title="{{ item.product_name }}">
+                  {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(1);">
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card-glass reveal centered" style="padding: 8rem; text-align: center;">
+        <div class="text-lime" style="font-size: 4rem; margin-bottom: 2rem;">00</div>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">NO_HISTORY_DETECTED</h2>
+        <p class="text-dim mb-4">YOU HAVE NOT INITIATED ANY ACQUISITION PROTOCOLS YET.</p>
+        <a href="{% url 'shop' %}" class="btn btn-lime btn-lg">Access Archive</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}PROTOCOL_DATA #{{ order.id }} // MONOLITH{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <nav class="breadcrumb reveal" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4rem; color: var(--text-sub);">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="sep" style="margin: 0 0.8rem; opacity: 0.3;">/</span>
+      <a href="{% url 'order_list' %}">Orders</a>
+      <span class="sep" style="margin: 0 0.8rem; opacity: 0.3;">/</span>
+      <span style="color: var(--primary);">Order Protocol #{{ order.id }}</span>
+    </nav>
+
+    <div class="grid" style="grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start;">
+      <!-- Left Column: Order Items -->
+      <div class="reveal-left">
+        <div style="background: white; padding: 3.5rem; border-radius: 20px; box-shadow: var(--shadow-md); margin-bottom: 2rem; border: 1px solid var(--border);">
+          <h3 style="font-family: var(--font-luxury); font-size: 1.5rem; margin-bottom: 3rem; color: var(--secondary);">Purchased Items</h3>
+          
+          {% for item in order.items.all %}
+            <div style="display: flex; gap: 2.5rem; align-items: center; margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 3rem;">
+              <div style="width: 110px; height: 130px; background: var(--bg-main); border-radius: 8px; overflow: hidden; flex-shrink: 0;">
+                {% if item.product.image %}
+                  <img src="{{ item.product.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                {% endif %}
+              </div>
+              
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <div>
+                    <h4 style="font-family: var(--font-luxury); font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--secondary);">{{ item.product_name }}</h4>
+                    {% if item.selected_size %}
+                      <p style="font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Size: {{ item.selected_size }}</p>
+                    {% endif %}
+                  </div>
+                  <div style="font-weight: 700; font-size: 1.1rem; color: var(--secondary);">${{ item.price }}</div>
+                </div>
+                <div style="color: var(--text-sub); font-size: 0.8rem; margin-top: 1.5rem; font-weight: 600;">
+                  Quantity: {{ item.quantity }} &bull; Subtotal: ${{ item.subtotal }}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Right Column: Status & Info -->
+      <div class="reveal-right sticky-top" style="top: 120px;">
+        <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-md); margin-bottom: 2rem; border: 1px solid var(--border);">
+          <h3 style="font-family: var(--font-luxury); font-size: 1.2rem; margin-bottom: 2rem; color: var(--secondary);">Order Status</h3>
+          
+          <div style="margin-bottom: 2.5rem;">
+            <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-sub); text-transform: uppercase; display: block; margin-bottom: 0.5rem; letter-spacing: 1px;">Current Status</span>
+            <div style="font-size: 1.5rem; font-weight: 700; color: {% if order.status == 'paid' or order.status == 'delivered' %}#059669{% else %}var(--secondary){% endif %};">
+              {{ order.get_status_display|upper }}
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2.5rem;">
+            <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-sub); text-transform: uppercase; display: block; margin-bottom: 0.5rem; letter-spacing: 1px;">Payment Method</span>
+            <div style="font-weight: 700; color: var(--secondary);">{{ order.get_payment_method_display }}</div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 700;">
+              <span style="color: var(--primary);">Total Paid</span>
+              <span style="color: var(--secondary);">${{ order.total_price }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-main); padding: 3rem; border-radius: 20px; border: 1px solid var(--border);">
+          <h3 style="font-family: var(--font-luxury); font-size: 1.2rem; margin-bottom: 2rem; color: var(--secondary);">Shipping Details</h3>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main);">
+            <div style="font-weight: 800; color: var(--text-sub); font-size: 0.65rem; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 1px;">Recipient</div>
+            <div style="margin-bottom: 1.5rem; font-weight: 700;">{{ order.full_name }}</div>
+            
+            <div style="font-weight: 800; color: var(--text-sub); font-size: 0.65rem; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 1px;">Delivery Address</div>
+            <div style="font-weight: 600;">
+              {{ order.address }}<br>
+              {{ order.city }}, {{ order.zip_code }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

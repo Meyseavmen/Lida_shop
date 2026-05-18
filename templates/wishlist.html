@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist | MONOLITH{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header reveal" style="margin-bottom: 5rem;">
+      <h1 style="font-size: 4rem;">SAVED_UNITS</h1>
+      <p class="text-dim" style="font-family: var(--font-mono); letter-spacing: 0.2em;">CURATED COLLECTION FOR FUTURE ACQUISITION</p>
+    </div>
+
+    {% if wishlist.products.all %}
+      <div class="grid">
+        {% for p in wishlist.products.all %}
+          <div class="card card-3d reveal">
+            <a href="{% url 'toggle_wishlist' p.id %}" class="wishlist-btn" title="Remove from Wishlist">❤️</a>
+            <a href="{% url 'product_detail' p.id %}">
+              <div class="card-image">
+                {% if p.image %}
+                  <img src="{{ p.image.url }}" alt="{{ p.name }}" loading="lazy">
+                {% else %}
+                  <div class="img-placeholder" style="background: #111; color: var(--primary);"><span>v.01</span></div>
+                {% endif %}
+              </div>
+              <div class="card-body" style="padding: 2rem; border-top: 1px solid var(--border);">
+                <h3 class="card-title" style="font-size: 0.8rem; margin-bottom: 1rem;">{{ p.name }}</h3>
+                <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                  <div class="price">${{ p.price }}</div>
+                  <span class="text-gold" style="font-size: 0.6rem; font-family: var(--font-mono);">[ SELECT ]</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state reveal" style="background: var(--bg-card); border: 1px solid var(--border); text-align: center; padding: 10rem 0;">
+        <div class="empty-icon text-gold" style="font-size: 4rem; margin-bottom: 2rem;">🤍</div>
+        <h2>WISH_ARCHIVE_EMPTY</h2>
+        <p class="text-dim">NO SAVED UNITS DETECTED IN THE CURRENT SESSION.</p>
+        <a href="{% url 'shop' %}" class="btn btn-primary" style="margin-top: 2rem;">BROWSE_CATALOG</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

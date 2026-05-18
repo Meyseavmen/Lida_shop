@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Secure Checkout | Check Lida Shop Boutique{% endblock %}
+
+{% block content %}
+<section class="section" style="background: #fdfaf8; padding: 6rem 0; min-height: 100vh;">
+  <div class="container">
+    <div class="page-header reveal centered" style="margin-bottom: 6rem; text-align: center;">
+      <h1 style="font-family: var(--font-luxury); font-size: 3rem; color: #1a1a1a; margin-bottom: 1rem;">Checkout</h1>
+      <div style="width: 50px; height: 2px; background: var(--primary); margin: 0 auto 2.5rem;"></div>
+      <p style="color: #888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Finalize your curated selection</p>
+    </div>
+
+    <div class="grid" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; margin: 0 auto;">
+      <!-- Left Column: Shipping & Payment Form -->
+      <div class="reveal-left">
+        <form method="post" class="form">
+          {% csrf_token %}
+          
+          <!-- Shipping Information -->
+          <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f2f2f2; margin-bottom: 2rem;">
+            <h3 style="font-size: 0.85rem; font-weight: 800; color: #1a1a1a; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 2.5rem;">01. Shipping Details</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+              <div class="form-group">
+                <label style="font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin-bottom: 0.75rem; display: block;">Full Name</label>
+                {{ form.full_name }}
+              </div>
+              <div class="form-group">
+                <label style="font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin-bottom: 0.75rem; display: block;">Email Address</label>
+                {{ form.email }}
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+              <label style="font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin-bottom: 0.75rem; display: block;">Physical Address</label>
+              {{ form.address }}
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+              <div class="form-group">
+                <label style="font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin-bottom: 0.75rem; display: block;">City</label>
+                {{ form.city }}
+              </div>
+              <div class="form-group">
+                <label style="font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin-bottom: 0.75rem; display: block;">Postal Code</label>
+                {{ form.zip_code }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Selection -->
+          <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f2f2f2;">
+            <h3 style="font-size: 0.85rem; font-weight: 800; color: #1a1a1a; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 2.5rem;">02. Payment Method</h3>
+            
+            <div class="payment-methods">
+              <label class="payment-option-luxury">
+                <input type="radio" name="payment_method" value="aba" checked>
+                <div class="payment-card-content">
+                  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <span style="font-weight: 700; font-size: 0.9rem;">ABA Pay / Khmer QR</span>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="https://www.ababank.com/typo3conf/ext/aba/Resources/Public/images/aba-web-logo.png" height="18" alt="ABA">
+                      <div style="width: 1px; height: 12px; background: #ddd;"></div>
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/QR_code_for_mobile_English_Wikipedia.svg/1200px-QR_code_for_mobile_English_Wikipedia.svg.png" height="18" alt="KHQR">
+                    </div>
+                  </div>
+                  <p style="color: #999; font-size: 0.75rem; margin-top: 0.5rem; line-height: 1.4;">Instant transfer using your ABA Mobile app or any Bakong supported application.</p>
+                </div>
+              </label>
+
+              <label class="payment-option-luxury" style="margin-top: 1.5rem;">
+                <input type="radio" name="payment_method" value="cod">
+                <div class="payment-card-content">
+                  <span style="font-weight: 700; font-size: 0.9rem;">Cash on Delivery</span>
+                  <p style="color: #999; font-size: 0.75rem; margin-top: 0.5rem; line-height: 1.4;">Pay in cash when your order is delivered to your doorstep.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" style="width: 100%; margin-top: 3rem; background: #1a1a1a; color: white; border: none; padding: 1.5rem; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; transition: 0.3s; cursor: pointer; border-radius: 0;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='#1a1a1a'">
+            Complete Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: Order Summary Sidebar -->
+      <div class="reveal-right sticky-top" style="top: 120px;">
+        <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f2f2f2;">
+          <h3 style="font-size: 0.8rem; font-weight: 800; color: #1a1a1a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2.5rem; text-align: center;">Bag Summary</h3>
+          
+          <div class="summary-items" style="margin-bottom: 2rem;">
+            {% for item in cart.items.all %}
+              <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; align-items: center;">
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                  <div style="width: 50px; height: 60px; background: #fdfaf8; border-radius: 4px; overflow: hidden; border: 1px solid #f9f9f9;">
+                    {% if item.product.image %}
+                      <img src="{{ item.product.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% endif %}
+                  </div>
+                  <div>
+                    <div style="font-size: 0.85rem; font-weight: 700; color: #1a1a1a;">{{ item.product.name }}</div>
+                    <div style="color: #bbb; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">
+                      Qty: {{ item.quantity }}
+                      {% if item.selected_size %} &bull; Size: {{ item.selected_size }}{% endif %}
+                    </div>
+                  </div>
+                </div>
+                <div style="font-weight: 600; color: #1a1a1a; font-size: 0.9rem;">${{ item.subtotal }}</div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div style="border-top: 1px solid #f9f9f9; padding-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+              <span style="color: #999; font-size: 0.9rem;">Subtotal</span>
+              <span style="font-weight: 600;">${{ cart.total_price }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2.5rem;">
+              <span style="color: #999; font-size: 0.9rem;">Shipping</span>
+              <span style="color: var(--primary); font-weight: 700; font-size: 0.8rem; text-transform: uppercase;">Free</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #1a1a1a; padding-top: 2rem;">
+              <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Order Total</span>
+              <span style="font-size: 2rem; font-weight: 300; color: #1a1a1a;">${{ cart.total_price }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 3rem; text-align: center; opacity: 0.4;">
+             <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" height="12" style="margin: 0 0.8rem;">
+             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" height="15" style="margin: 0 0.8rem;">
+             <span style="font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">128-bit Encrypted Checkout</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.payment-option-luxury {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: 0.3s;
+}
+.payment-option-luxury input {
+  position: absolute;
+  opacity: 0;
+}
+.payment-option-luxury:hover {
+  border-color: var(--primary);
+}
+.payment-option-luxury input:checked + .payment-card-content span {
+  color: var(--primary);
+}
+.payment-option-luxury input:checked {
+  background: #fdfaf5;
+  border-color: var(--primary);
+  box-shadow: 0 4px 15px rgba(197, 157, 95, 0.08);
+}
+.form input, .form textarea {
+    width: 100%;
+    border: 1px solid #eee;
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    background: #fff;
+    transition: 0.3s;
+}
+.form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(197, 157, 95, 0.05);
+}
+</style>
+{% endblock %}
